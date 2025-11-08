@@ -1,0 +1,5 @@
+# Backend Requirements for Lexi AI
+express
+cors
+dotenv
+openai

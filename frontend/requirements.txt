@@ -1,0 +1,5 @@
+# Frontend Requirements for Lexi AI
+react
+react-dom
+firebase
+axios

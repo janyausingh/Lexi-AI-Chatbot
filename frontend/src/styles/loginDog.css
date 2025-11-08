@@ -1,0 +1,401 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap");
+
+* {
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #f9b64b 0%, #f9db5f 40%, #0f3460 100%);
+  overflow: hidden;
+}
+
+/* -------------------------------
+   🐶 MAIN CONTAINER
+---------------------------------- */
+.container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* 🐾 Ears + Face */
+.ear {
+  position: absolute;
+  top: -60px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background-color: #243946;
+  z-index: 1;
+}
+.ear--left {
+  left: calc(50% - 250px);
+}
+.ear--right {
+  right: calc(50% - 250px);
+}
+
+.face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 200px;
+  height: 160px;
+  margin-bottom: 40px;
+  transform-origin: center 20px;
+  transition: transform 0.2s ease;
+  --rotate-head: 0deg;
+  transform: rotate(var(--rotate-head));
+}
+
+/* 👀 Eyes */
+.eye {
+  display: inline-block;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background-color: #243946;
+}
+.eyes {
+  display: flex;
+  justify-content: space-between;
+  width: 90px;
+  margin-top: 15px;
+}
+.glow {
+  position: relative;
+  top: 3px;
+  right: -12px;
+  width: 12px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #fff;
+  transform: rotate(38deg);
+}
+
+/* 🐽 Nose */
+.nose {
+  position: relative;
+  top: 30px;
+}
+.nose .glow {
+  position: absolute;
+  top: 3px;
+  left: 32%;
+  width: 15px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #476375;
+}
+
+/* 😋 Mouth */
+.mouth {
+  position: relative;
+  margin-top: 50px;
+}
+svg.smile {
+  position: absolute;
+  left: -28px;
+  top: -19px;
+  transform: scaleX(1.1);
+  stroke: #243946;
+}
+.mouth-hole {
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 60px;
+  height: 15px;
+  border-radius: 50%/100% 100% 0% 0;
+  transform: rotate(180deg);
+  background-color: #243946;
+  z-index: -1;
+}
+.tongue {
+  position: relative;
+  top: 5px;
+  width: 30px;
+  height: 20px;
+  background-color: #ffd7dd;
+  transform-origin: top;
+  transform: rotateX(60deg);
+}
+.tongue.breath {
+  animation: breath 0.3s infinite linear;
+}
+.tongue-top {
+  position: absolute;
+  bottom: -15px;
+  width: 30px;
+  height: 30px;
+  border-radius: 15px;
+  background-color: #ffd7dd;
+}
+.line {
+  position: absolute;
+  top: 0;
+  width: 30px;
+  height: 5px;
+  background-color: #fcb7bf;
+}
+.median {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 25px;
+  border-radius: 5px;
+  background-color: #fcb7bf;
+}
+
+/* ✋ Hands */
+.hands {
+  position: relative;
+}
+.hand {
+  position: absolute;
+  top: -3px;
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  z-index: 1;
+}
+.hand--left {
+  left: -85px;
+}
+.hand--left.hide {
+  transform: translate(2px, -155px) rotate(-160deg);
+}
+.hand--left.peek {
+  transform: translate(0px, -120px) rotate(-160deg);
+}
+.hand--right {
+  left: 30px;
+}
+.hand--right.hide {
+  transform: translate(-6px, -155px) rotate(160deg);
+}
+.hand--right.peek {
+  transform: translate(-4px, -120px) rotate(160deg);
+}
+.finger {
+  position: relative;
+}
+.finger .bone {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #243946;
+  border-bottom: none;
+  border-top: none;
+  background-color: #fac555;
+}
+.finger .nail {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 20px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #243946;
+  background-color: #fac555;
+  z-index: -1;
+}
+
+/* -------------------------------
+   🧾 FORM
+---------------------------------- */
+.tengah {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.login {
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.8s ease;
+}
+
+.login label {
+  position: relative;
+  margin-bottom: 12px;
+}
+.login input {
+  width: 100%;
+  padding: 10px 45px 10px 15px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  color: #333;
+  background-color: #f1f5f9;
+}
+.login input::placeholder {
+  color: #888;
+}
+
+.fas {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #777;
+}
+
+.password-button {
+  position: absolute;
+  right: 10px;
+  top: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: none;
+  background-color: #243946;
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+}
+.password-button:hover {
+  opacity: 0.8;
+}
+
+.login-button {
+  background-color: #243946;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.login-button:hover {
+  transform: scale(1.03);
+  background-color: #30485c;
+}
+
+/* 🧍 Footer */
+.footer {
+  color: #243946;
+  font-size: 0.9rem;
+  margin-top: 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.footer:hover {
+  color: #000;
+}
+
+button.google-btn {
+  margin-top: 15px;
+  background: #fff;
+  color: #333;
+  border-radius: 10px;
+  padding: 10px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+button.google-btn:hover {
+  background: #eaeaea;
+}
+
+/* -------------------------------
+   ✨ ANIMATIONS
+---------------------------------- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes breath {
+  0%, 100% {
+    transform: rotateX(0deg);
+  }
+  50% {
+    transform: rotateX(60deg);
+  }
+}
+
+/* -------------------------------
+   📱 RESPONSIVE
+---------------------------------- */
+@media (max-width: 768px) {
+  .face {
+    transform: scale(0.8);
+  }
+  .login {
+    width: 85%;
+  }
+}
+.google-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: white;
+  color: #333;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.google-btn:hover {
+  background: #f3f3f3;
+}
+
+.google-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.status {
+  color: #000000;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.toggle-text {
+  color: #222;
+  margin-top: 15px;
+}
+
+.toggle-text .link {
+  color: #243946;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.toggle-text .link:hover {
+  color: #495e6b;
+}
+

@@ -1,0 +1,22 @@
+[
+  {
+    "role": "system",
+    "content": "You are Lexi, a friendly and helpful AI assistant."
+  },
+  {
+    "role": "user",
+    "content": "hloo"
+  },
+  {
+    "role": "assistant",
+    "content": "Hello! How can I assist you today?"
+  },
+  {
+    "role": "user",
+    "content": "what about weather in mysore on 2 nov 2025"
+  },
+  {
+    "role": "assistant",
+    "content": "I'm unable to provide specific weather forecasts for dates in the future, including November 2, 2025. For accurate weather predictions, it's best to check a reliable weather forecasting service closer to that date. Is there anything else I can help you with?"
+  }
+]
